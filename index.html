@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 GigaPub إعلان</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    height: 400px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 40px;
+    color: #333;
+}
+
+button {
+    padding: 20px 50px;
+    font-size: 22px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+#thanks {
+    display: none;
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎬 شاهد الإعلان الآن</h2>
+    <button id="watchBtn">شاهد</button>
+    <p id="thanks">✅ شكراً! تمت مشاهدة الإعلان</p>
+</div>
+
+<script>
+const btn = document.getElementById('watchBtn');
+const thanks = document.getElementById('thanks');
+
+btn.addEventListener('click', async () => {
+    try {
+        await Telegram.WebApp.sendData("watched");
+        thanks.style.display = "block";
+        btn.disabled = true;
+        btn.innerText = "تم المشاهدة";
+    } catch(err) {
+        alert("حدث خطأ، حاول مرة أخرى");
+    }
+});
+</script>
+
+</body>
+</html>
